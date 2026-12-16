@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: HackFusion Grievance API
+  version: 0.1.0
+  description: |
+    DRAFT. Owner: A drafts, B/C/D review, FROZEN at Hour 3.
+    All responses use the envelope {success, data, error, meta}.
+    Full endpoint list: PROJECT_BLUEPRINT section 7.4.
+servers:
+  - url: http://localhost:8000/api/v1
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+  schemas:
+    Envelope:
+      type: object
+      required: [success, data, error, meta]
+      properties:
+        success: {type: boolean}
+        data: {}
+        error:
+          nullable: true
+          type: object
+          properties: {code: {type: string}, message: {type: string}, details: {type: object}}
+        meta:
+          type: object
+          properties: {request_id: {type: string}, timestamp: {type: string}}
+security: [{bearer: []}]
+paths:
+  /health:
+    get: {summary: Health of db, llm, embeddings, langfuse, stt, security: [], responses: {'200': {description: ok}}}
+  /me:
+    get: {summary: Current profile and role, responses: {'200': {description: ok}}}
+  /intake/sessions:
+    post: {summary: Start chat, responses: {'200': {description: session_id and greeting}}}
+  /intake/sessions/{id}/messages:
+    post: {summary: One chat turn, returns IntakeDraft, responses: {'200': {description: IntakeDraft}}}
+  /intake/transcribe:
+    post: {summary: Voice to text (30s, 2MB max), responses: {'200': {description: transcript}}}
+  /intake/sessions/{id}/draft:
+    patch: {summary: Citizen edits draft, responses: {'200': {description: IntakeDraft}}}
+  /intake/sessions/{id}/similar:
+    post: {summary: Count of similar nearby reports (count only), responses: {'200': {description: count}}}
+  /grievances:
+    get: {summary: List (role scoped), responses: {'200': {description: items}}}
+    post: {summary: Submit confirmed draft (Idempotency-Key required), responses: {'202': {description: tracking_no}}}
+  /grievances/{id}:
+    get: {summary: GrievanceView, responses: {'200': {description: view}}}
+  /grievances/{id}/timeline:
+    get: {summary: Status history, responses: {'200': {description: timeline}}}
+  /grievances/{id}/analysis:
+    get: {summary: GraphOutput for staff, responses: {'200': {description: analysis}}}
+  /grievances/{id}/status:
+    patch: {summary: Officer status transition, responses: {'200': {description: ok}}}
+  /grievances/{id}/assign:
+    post: {summary: Assign department, responses: {'200': {description: ok}}}
+  /grievances/{id}/confirm-resolution:
+    post: {summary: Citizen accepts resolution, responses: {'200': {description: Closed}}}
+  /grievances/{id}/dispute:
+    post: {summary: Citizen disputes, reopens case, responses: {'200': {description: In Progress}}}
+  /reviews:
+    get: {summary: Pending human reviews, responses: {'200': {description: items}}}
+  /reviews/{id}/decision:
+    post: {summary: Reviewer decision, resumes graph, responses: {'200': {description: ok}}}
+  /incidents:
+    get: {summary: Incident list, responses: {'200': {description: items}}}
+  /sla/risks:
+    get: {summary: Open grievances ranked by breach risk, responses: {'200': {description: items}}}
+  /sla/scan:
+    post: {summary: Run SLA scan now (admin), responses: {'200': {description: escalations}}}
+  /analytics/summary:
+    get: {summary: KPI counts, responses: {'200': {description: summary}}}
+  /analytics/departments:
+    get: {summary: Bottleneck table, responses: {'200': {description: rows}}}
+  /audit-logs:
+    get: {summary: Audit trail (admin), responses: {'200': {description: items}}}
+  /notifications:
+    get: {summary: Own notifications, responses: {'200': {description: items}}}
+  /mock/webhooks/{webhook_id}:
+    post: {summary: Mock department callback (HMAC), security: [], responses: {'200': {description: ok}}}

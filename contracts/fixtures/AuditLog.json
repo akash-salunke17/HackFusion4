@@ -1,0 +1,10 @@
+{
+  "actor": "AI_SYSTEM",
+  "model": "gemini-flash-lite",
+  "confidence": 0.94,
+  "timestamp": "2026-12-16T09:30:00Z",
+  "action": "assign_department",
+  "entity_type": "grievance",
+  "entity_id": "00000000-0000-0000-0000-000000000003",
+  "reasoning": "Category C001 maps to D001; confidence above 0.70; rule GATE_AUTO_ASSIGN."
+}

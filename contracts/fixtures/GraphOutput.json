@@ -1,0 +1,77 @@
+{
+  "grievance_id": "00000000-0000-0000-0000-000000000003",
+  "outcome": "ASSIGNED",
+  "gate_route": "AUTO_ASSIGN",
+  "policy": {
+    "category_id": "C001",
+    "department_id": "D001",
+    "sla_days": 5,
+    "sensitive": false,
+    "identity_hiding": false,
+    "sensitivity_sources": [],
+    "confidence": 0.78,
+    "gate_route": "AUTO_ASSIGN",
+    "rule_applied": "GATE_AUTO_ASSIGN"
+  },
+  "retrieval": {
+    "cases": [
+      {
+        "id": "GRV-00123",
+        "similarity": 0.91,
+        "category_id": "C001",
+        "status": "Closed",
+        "days_taken": 6,
+        "within_sla": false,
+        "feedback": "Satisfied",
+        "resolution_text": "Road patched by the department."
+      }
+    ],
+    "suggested_action": "Past case GRV-00123 was resolved by road patching in 6 days. (AI suggestion, not verified.)"
+  },
+  "duplicates": {
+    "matches": [
+      {
+        "grievance_id": "00000000-0000-0000-0000-000000000002",
+        "score": 0.86,
+        "reasons": [
+          "same locality",
+          "similarity 0.93"
+        ]
+      }
+    ],
+    "incident_id": "00000000-0000-0000-0000-0000000000aa",
+    "action": "LINKED"
+  },
+  "prediction": {
+    "priority": "HIGH",
+    "priority_score": 74,
+    "breach_risk": 0.78,
+    "risk_band": "HIGH",
+    "method": "history_baseline_v1",
+    "escalation_recommendation": "NONE",
+    "department_load": {
+      "open": 12,
+      "breached": 4
+    }
+  },
+  "actions": [
+    {
+      "tool": "assign_department",
+      "args": {
+        "department_id": "D001"
+      },
+      "result": "ok",
+      "error": null
+    }
+  ],
+  "review_id": null,
+  "warnings": [],
+  "execution": [
+    {
+      "agent": "policy",
+      "node": "policy_gate",
+      "latency_ms": 12,
+      "model": "none"
+    }
+  ]
+}

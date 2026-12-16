@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "SlaRisk.schema.json",
+  "title": "SlaRisk",
+  "type": "object",
+  "required": [
+    "grievance_id",
+    "breach_risk",
+    "risk_band",
+    "method",
+    "state"
+  ],
+  "properties": {
+    "grievance_id": {
+      "type": "string"
+    },
+    "breach_risk": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "risk_band": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "OK",
+        "AT_RISK",
+        "BREACHED"
+      ]
+    },
+    "hours_left": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "escalation_recommendation": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "L1",
+        "L2"
+      ]
+    }
+  }
+}

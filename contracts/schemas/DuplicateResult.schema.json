@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "DuplicateResult.schema.json",
+  "title": "DuplicateResult",
+  "type": "object",
+  "required": [
+    "matches",
+    "incident_id",
+    "action"
+  ],
+  "properties": {
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "grievance_id",
+          "score"
+        ],
+        "properties": {
+          "grievance_id": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "incident_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "LINKED",
+        "SUGGESTED",
+        "NONE"
+      ]
+    }
+  }
+}

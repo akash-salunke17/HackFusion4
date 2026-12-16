@@ -1,0 +1,9 @@
+# Replace @a @b @c @d with real GitHub usernames
+/backend/       @a
+/agents/        @b
+/intelligence/  @c
+/data/          @c
+/docs/          @c
+/deploy/        @c
+/frontend/      @d
+/contracts/     @a @b @c @d

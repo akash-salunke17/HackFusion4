@@ -1,0 +1,58 @@
+{
+  "grievance_id": "00000000-0000-0000-0000-000000000003",
+  "outcome": "PENDING_REVIEW",
+  "gate_route": "SENSITIVE_REVIEW",
+  "policy": {
+    "category_id": "C017",
+    "department_id": "D017",
+    "sla_days": 1,
+    "sensitive": true,
+    "identity_hiding": true,
+    "sensitivity_sources": [
+      "category",
+      "keyword"
+    ],
+    "confidence": 0.78,
+    "gate_route": "SENSITIVE_REVIEW",
+    "rule_applied": "GATE_SENSITIVE_REVIEW"
+  },
+  "retrieval": {
+    "cases": [],
+    "suggested_action": null
+  },
+  "duplicates": {
+    "matches": [],
+    "incident_id": null,
+    "action": "NONE"
+  },
+  "prediction": {
+    "priority": "HIGH",
+    "priority_score": 74,
+    "breach_risk": 0.78,
+    "risk_band": "HIGH",
+    "method": "history_baseline_v1",
+    "escalation_recommendation": "NONE",
+    "department_load": {
+      "open": 12,
+      "breached": 4
+    }
+  },
+  "actions": [
+    {
+      "tool": "acknowledge",
+      "args": {},
+      "result": "ok",
+      "error": null
+    }
+  ],
+  "review_id": "00000000-0000-0000-0000-0000000000r1",
+  "warnings": [],
+  "execution": [
+    {
+      "agent": "policy",
+      "node": "policy_gate",
+      "latency_ms": 12,
+      "model": "none"
+    }
+  ]
+}

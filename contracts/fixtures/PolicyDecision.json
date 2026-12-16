@@ -1,0 +1,11 @@
+{
+  "category_id": "C001",
+  "department_id": "D001",
+  "sla_days": 5,
+  "sensitive": false,
+  "identity_hiding": false,
+  "sensitivity_sources": [],
+  "confidence": 0.78,
+  "gate_route": "AUTO_ASSIGN",
+  "rule_applied": "GATE_AUTO_ASSIGN"
+}

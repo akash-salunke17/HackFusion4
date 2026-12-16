@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "AuditLog.schema.json",
+  "title": "AuditLog",
+  "type": "object",
+  "required": [
+    "actor",
+    "timestamp",
+    "action",
+    "reasoning"
+  ],
+  "description": "Mandatory AI_SYSTEM audit format from the problem statement: actor, model, confidence, timestamp, reasoning.",
+  "properties": {
+    "actor": {
+      "type": "string",
+      "enum": [
+        "AI_SYSTEM",
+        "CITIZEN",
+        "OFFICER",
+        "REVIEWER",
+        "SYSTEM"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "action": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "reasoning": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

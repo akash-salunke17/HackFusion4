@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "RagResult.schema.json",
+  "title": "RagResult",
+  "type": "object",
+  "required": [
+    "cases",
+    "suggested_action"
+  ],
+  "properties": {
+    "cases": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "similarity",
+          "category_id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "similarity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "category_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "days_taken": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "within_sla": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "feedback": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolution_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "suggested_action": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

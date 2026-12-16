@@ -1,0 +1,3 @@
+-- OWNER: A
+-- tables per blueprint 6.4 + historical_grievances + vector(768) tables (C needs these by Hour 4)
+-- TODO

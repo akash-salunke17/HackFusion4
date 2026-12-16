@@ -1,0 +1,9 @@
+{
+  "grievance_id": "00000000-0000-0000-0000-000000000003",
+  "breach_risk": 0.78,
+  "risk_band": "HIGH",
+  "method": "history_baseline_v1",
+  "state": "AT_RISK",
+  "hours_left": 20.5,
+  "escalation_recommendation": "L1"
+}

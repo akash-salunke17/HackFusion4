@@ -1,0 +1,8 @@
+# OWNER C. Backend on Render. Start from REPO ROOT so agents/ and intelligence/ import.
+services:
+  - type: web
+    name: grievance-api
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt -r agents/requirements.txt -r intelligence/requirements.txt
+    startCommand: PYTHONPATH=.:backend uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health

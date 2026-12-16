@@ -1,0 +1,3 @@
+-- OWNER: A
+-- append-only audit tables; sensitive can't be lowered; CHECK blocks AI-closing sensitive
+-- TODO

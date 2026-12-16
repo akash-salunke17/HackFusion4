@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "GraphInput.schema.json",
+  "title": "GraphInput",
+  "type": "object",
+  "required": [
+    "grievance_id",
+    "tracking_no",
+    "original_text",
+    "original_language",
+    "taluka",
+    "submitted_at",
+    "settings"
+  ],
+  "properties": {
+    "grievance_id": {
+      "type": "string"
+    },
+    "tracking_no": {
+      "type": "string"
+    },
+    "citizen_ref": {
+      "type": "string"
+    },
+    "original_text": {
+      "type": "string"
+    },
+    "original_language": {
+      "type": "string",
+      "enum": [
+        "mr",
+        "hi",
+        "en"
+      ]
+    },
+    "normalized_text_en": {
+      "type": "string"
+    },
+    "claimed_category_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "taluka": {
+      "type": "string"
+    },
+    "locality": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "affected_population": {
+      "type": "string"
+    },
+    "severity_hint": {
+      "type": "integer"
+    },
+    "urgency_hint": {
+      "type": "integer"
+    },
+    "submitted_at": {
+      "type": "string"
+    },
+    "trace": {
+      "type": "object"
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "confidence_threshold"
+      ],
+      "properties": {
+        "confidence_threshold": {
+          "type": "number"
+        },
+        "auto_link_enabled": {
+          "type": "boolean"
+        },
+        "demo_mode": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

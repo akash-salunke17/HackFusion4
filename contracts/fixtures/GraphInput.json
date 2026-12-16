@@ -1,0 +1,24 @@
+{
+  "grievance_id": "00000000-0000-0000-0000-000000000003",
+  "tracking_no": "GRV-2026-000123",
+  "citizen_ref": "00000000-0000-0000-0000-0000000000c1",
+  "original_text": "बस स्टँडजवळ मोठा खड्डा आहे",
+  "original_language": "mr",
+  "normalized_text_en": "There is a large pothole near the bus stand",
+  "claimed_category_id": "C001",
+  "taluka": "Bhokar",
+  "locality": "Bhokar Town",
+  "affected_population": "street",
+  "severity_hint": 8,
+  "urgency_hint": 5,
+  "submitted_at": "2026-12-16T09:00:00Z",
+  "trace": {
+    "langfuse_trace_id": "00000000000000000000000000000000",
+    "session_id": "s1"
+  },
+  "settings": {
+    "confidence_threshold": 0.7,
+    "auto_link_enabled": true,
+    "demo_mode": false
+  }
+}

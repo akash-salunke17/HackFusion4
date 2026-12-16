@@ -1,0 +1,14 @@
+{
+  "matches": [
+    {
+      "grievance_id": "00000000-0000-0000-0000-000000000002",
+      "score": 0.86,
+      "reasons": [
+        "same locality",
+        "similarity 0.93"
+      ]
+    }
+  ],
+  "incident_id": "00000000-0000-0000-0000-0000000000aa",
+  "action": "LINKED"
+}

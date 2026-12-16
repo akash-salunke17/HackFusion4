@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "id": "GRV-00123",
+      "similarity": 0.91,
+      "category_id": "C001",
+      "status": "Closed",
+      "days_taken": 6,
+      "within_sla": false,
+      "feedback": "Satisfied",
+      "resolution_text": "Road patched by the department."
+    }
+  ],
+  "suggested_action": "Past case GRV-00123 was resolved by road patching in 6 days. (AI suggestion, not verified.)"
+}

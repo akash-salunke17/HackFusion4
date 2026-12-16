@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "GraphOutput.schema.json",
+  "title": "GraphOutput",
+  "type": "object",
+  "required": [
+    "grievance_id",
+    "outcome",
+    "gate_route",
+    "policy",
+    "warnings"
+  ],
+  "properties": {
+    "grievance_id": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "ASSIGNED",
+        "PENDING_REVIEW",
+        "NEEDS_INFO",
+        "FAILED"
+      ]
+    },
+    "gate_route": {
+      "type": "string",
+      "enum": [
+        "AUTO_ASSIGN",
+        "AUTO_ASSIGN_AND_FLAG",
+        "HUMAN_REVIEW",
+        "SENSITIVE_REVIEW"
+      ]
+    },
+    "policy": {
+      "$ref": "PolicyDecision.schema.json"
+    },
+    "retrieval": {
+      "$ref": "RagResult.schema.json"
+    },
+    "duplicates": {
+      "$ref": "DuplicateResult.schema.json"
+    },
+    "prediction": {
+      "type": "object"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "review_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "execution": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

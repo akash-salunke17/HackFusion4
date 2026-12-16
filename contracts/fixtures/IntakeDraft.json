@@ -1,0 +1,20 @@
+{
+  "session_id": "00000000-0000-0000-0000-000000000001",
+  "language": "mr",
+  "original_text": "बस स्टँडजवळ मोठा खड्डा आहे",
+  "normalized_text_en": "There is a large pothole near the bus stand",
+  "category_id": "C001",
+  "category_label": "Roads and Infrastructure / Potholes / damaged roads",
+  "taluka": "Bhokar",
+  "locality": "Bhokar Town",
+  "affected_population": "street",
+  "severity_hint": 8,
+  "urgency_hint": 5,
+  "sensitive_signal": false,
+  "missing_fields": [],
+  "next_question": null,
+  "ready_to_confirm": true,
+  "similar_nearby_count": 0,
+  "ai_confidence": 0.82,
+  "ai_label": "AI-extracted, please verify"
+}
